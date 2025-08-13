@@ -1,0 +1,31 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="56" fill="#4285f4"/>
+  
+  <!-- Checklist lines -->
+  <rect x="32" y="40" width="60" height="4" rx="2" fill="white"/>
+  <rect x="32" y="55" width="60" height="4" rx="2" fill="white"/>
+  <rect x="32" y="70" width="60" height="4" rx="2" fill="white"/>
+  <rect x="32" y="85" width="60" height="4" rx="2" fill="white"/>
+  
+  <!-- Checkmark on first item -->
+  <path d="M35 42 L40 47 L50 37" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Optional shadow for depth -->
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Apply shadow to the main circle -->
+  <circle cx="64" cy="64" r="56" fill="#4285f4" filter="url(#shadow)"/>
+  
+  <!-- Redraw elements on top -->
+  <rect x="32" y="40" width="60" height="4" rx="2" fill="white"/>
+  <rect x="32" y="55" width="60" height="4" rx="2" fill="white"/>
+  <rect x="32" y="70" width="60" height="4" rx="2" fill="white"/>
+  <rect x="32" y="85" width="60" height="4" rx="2" fill="white"/>
+  
+  <path d="M35 42 L40 47 L50 37" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

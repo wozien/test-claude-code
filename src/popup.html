@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="appTitle">Todo List - Chrome Extension</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="icon" href="icons/icon32.svg" type="image/svg+xml">
+</head>
+<body>
+    <div class="md-surface" id="app">
+        <!-- Material App Bar -->
+        <header class="md-app-bar">
+            <div class="md-app-bar__leading">
+                <h1 class="md-app-bar__title" data-i18n="appTitle">Todo List</h1>
+            </div>
+            <div class="md-app-bar__actions">
+                <div class="md-chip" id="taskCounter">
+                    <span class="md-chip__text" id="activeCount">0</span> <span data-i18n="activeCount">active</span>
+                </div>
+                <button class="md-icon-button" id="langToggle" aria-label="Toggle language" title="切换语言 / Toggle language">
+                    <svg class="md-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M2 12h20"></path>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                </button>
+                <button class="md-icon-button" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="md-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="md-content">
+            <!-- Task Input Section -->
+            <section class="md-card">
+                <div class="md-card__content">
+                    <form class="md-text-field" id="taskForm">
+                        <input 
+                            type="text" 
+                            class="md-text-field__input" 
+                            id="taskInput" 
+                            data-i18n-placeholder="newTaskPlaceholder"
+                            placeholder="Add a new task..."
+                            maxlength="200"
+                            data-i18n-aria-label="newTaskInput"
+                            aria-label="New task input"
+                            autocomplete="off"
+                        >
+                        <div class="md-text-field__helper-text">
+                            <span id="charCount">0/200</span>
+                        </div>
+                    </form>
+                </div>
+                <div class="md-card__actions">
+                    <button class="md-button md-button--filled" id="addTaskBtn">
+                        <svg class="md-button__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span class="md-button__label" data-i18n="addTask">Add Task</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Task List Section -->
+            <section class="md-card">
+                <div class="md-card__content">
+                    <div class="md-list" id="taskList" role="list" data-i18n-aria-label="taskList" aria-label="Task list">
+                        <!-- Empty State -->
+                        <div class="md-list__empty-state" id="emptyState">
+                            <svg class="md-list__empty-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            <h3 class="md-list__empty-title" data-i18n="emptyTitle">No tasks yet</h3>
+                            <p class="md-list__empty-subtitle" data-i18n="emptySubtitle">Add your first task above to get started</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md-card__actions">
+                    <button class="md-button md-button--outlined" id="clearCompletedBtn">
+                        <svg class="md-button__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        <span class="md-button__label" data-i18n="clearCompleted">Clear Completed</span>
+                    </button>
+                    <button class="md-button md-button--outlined md-button--danger" id="clearAllBtn">
+                        <svg class="md-button__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 6h18"></path>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        <span class="md-button__label" data-i18n="clearAll">Clear All</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Screen Reader Announcements -->
+        <div aria-live="polite" aria-atomic="true" class="md-sr-only">
+            <span id="taskNotification"></span>
+        </div>
+        <div role="status" aria-live="polite" class="md-sr-only">
+            <span id="statusMessage"></span>
+        </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
